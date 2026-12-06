@@ -1,0 +1,91 @@
+{
+  "members": [
+    {
+      "member": 0,
+      "known": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        10,
+        13,
+        15,
+        17,
+        19,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28,
+        32,
+        39,
+        41
+      ],
+      "semantic_steps": 800,
+      "observation_steps": 200,
+      "crossfit_steps": 200,
+      "context_steps": 1200
+    },
+    {
+      "member": 1,
+      "known": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        14,
+        15,
+        17,
+        19,
+        21,
+        24,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43
+      ],
+      "semantic_steps": 1200,
+      "observation_steps": 600,
+      "crossfit_steps": 400,
+      "context_steps": 900
+    },
+    {
+      "member": 2,
+      "known": [
+        0,
+        4,
+        6,
+        7,
+        9,
+        13,
+        14,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        35,
+        37,
+        43
+      ],
+      "semantic_steps": 400,
+      "observation_steps": 200,
+      "crossfit_steps": 600,
+      "context_steps": 900
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "folds": 5,
+  "seed": 20261203,
+  "grouping": "Within each Skill, connected components of identical prompt or fixture hashes",
+  "test_bucket": "outer_fold",
+  "calibration_bucket": "(outer_fold + 1) % 5",
+  "training_buckets": "other three buckets",
+  "known_classes": 30,
+  "traffic_unseen_classes": 15,
+  "frozen_assignment_file": "data/splits/grouped-folds.json"
+}

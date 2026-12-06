@@ -1,0 +1,99 @@
+{
+  "model": "SkillLeak",
+  "candidate_names": [
+    "algorithmic-art",
+    "api-design-reviewer",
+    "api-test-suite-builder",
+    "campaign-analytics",
+    "canvas-design",
+    "capacity-planner",
+    "changelog-generator",
+    "code-reviewer",
+    "copy-editing",
+    "data-quality-auditor",
+    "dependency-auditor",
+    "docx",
+    "financial-analyst",
+    "i18n-localization",
+    "image-enhancer",
+    "invoice-organizer",
+    "meeting-analyzer",
+    "month-end-close",
+    "pdf",
+    "pptx",
+    "process-mapper",
+    "procurement-optimizer",
+    "product-manager-toolkit",
+    "product-strategist",
+    "raffle-winner-picker",
+    "scrum-master",
+    "skill-security-auditor",
+    "slack-gif-creator",
+    "social-media-analyzer",
+    "sql-database-assistant",
+    "statistical-analyst",
+    "tech-debt-tracker",
+    "ui-design-system",
+    "webapp-testing",
+    "xlsx",
+    "database-schema-designer",
+    "migration-architect",
+    "ab-test-setup",
+    "slo-architect",
+    "runbook-generator",
+    "knowledge-ops",
+    "vendor-management",
+    "observability-designer",
+    "ci-cd-pipeline-builder",
+    "feature-flags-architect"
+  ],
+  "outer_fold": 2,
+  "model_paths": {
+    "main_bank": "../work/base/fold2/execution/main-bank.joblib",
+    "task_measurement": "../work/base/fold2/physical/task/task-measurement.joblib",
+    "reference_uncertainty": "../work/base/fold2/reference/read-uncertainty.joblib",
+    "reference_catalog": "../work/base/fold2/reference/catalog.joblib",
+    "reply_semantics": "../work/base/fold2/reference/semantics/phase-model.joblib",
+    "verifier": "../work/base/fold2/verifier/joint/verifier.joblib",
+    "physical_bank": "../work/base/fold2/physical/precise/physical-bank.joblib",
+    "causal_bank": "../work/base/fold2/physical/causal/measurement.joblib",
+    "causal_args_bank": "../work/base/fold2/physical/causal-args/measurement.joblib"
+  },
+  "query_gate": "../work/calibration/fold2/reliable_native.joblib",
+  "native_head": "../work/calibration/fold2/native-head-final.joblib",
+  "decoder_paths": [
+    "../work/decoder/fold2/member0/model.joblib",
+    "../work/decoder/fold2/member1/model.joblib",
+    "../work/decoder/fold2/member2/model.joblib"
+  ],
+  "gallery_vector_paths": [
+    "../work/matched-logs/fold2/member0/all30/native-embeddings.npz",
+    "../work/matched-logs/fold2/member1/all30/native-embeddings.npz",
+    "../work/matched-logs/fold2/member2/all30/native-embeddings.npz"
+  ],
+  "enrollment_branch_paths": [
+    {
+      "quantity": "../work/enrollment/fold2/member0/quantity/model.joblib",
+      "process": "../work/enrollment/fold2/member0/process/model.joblib",
+      "morphology": "../work/enrollment/fold2/member0/morphology/model.joblib",
+      "context": "../work/enrollment/fold2/member0/context/model.joblib"
+    },
+    {
+      "quantity": "../work/enrollment/fold2/member1/quantity/model.joblib",
+      "process": "../work/enrollment/fold2/member1/process/model.joblib",
+      "morphology": "../work/enrollment/fold2/member1/morphology/model.joblib",
+      "context": "../work/enrollment/fold2/member1/context/model.joblib"
+    },
+    {
+      "quantity": "../work/enrollment/fold2/member2/quantity/model.joblib",
+      "process": "../work/enrollment/fold2/member2/process/model.joblib",
+      "morphology": "../work/enrollment/fold2/member2/morphology/model.joblib",
+      "context": "../work/enrollment/fold2/member2/context/model.joblib"
+    }
+  ],
+  "query_logs_required": false,
+  "query_labels_required": false,
+  "new_online_calls": 0,
+  "current_verifier": "../work/verifier/fold2/current_tokens_continue/model.joblib",
+  "current_verifier_tokens": "../work/verifier/fold2/training-tokens.joblib"
+}
