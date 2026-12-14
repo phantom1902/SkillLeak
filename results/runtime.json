@@ -1,0 +1,12 @@
+{
+  "raw_pcaps": 45,
+  "raw_score_parity": 45,
+  "raw_embedding_parity": 45,
+  "cold_load_seconds": 2.7916831000038655,
+  "total_seconds_p50": 1.625591499992879,
+  "total_seconds_p95": 2.189253940002527,
+  "measured_serial_tasks_per_second": 0.5695535606055235,
+  "cuda_peak_bytes": 135561216,
+  "dependency_bytes": 317653337,
+  "scope": "complete archived PCAP inference; not online onset detection, early recognition or concurrent throughput"
+}

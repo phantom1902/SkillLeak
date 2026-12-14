@@ -44,6 +44,34 @@ def main(argv=None):
     p.add_argument('--work', type=Path, default=Path('work'))
     p.add_argument('--data', type=Path, default=Path('data'))
     p.add_argument('--output', type=Path, default=Path('outputs/main'))
+    p = sub.add_parser('baseline-sources', help='Fetch and verify pinned upstream baseline definitions.')
+    p.add_argument('--output', type=Path, default=Path('third_party'))
+    p.add_argument('--methods', nargs='+', choices=['kfp','netclr','oscar','star'],
+                   default=['kfp','netclr','oscar','star'])
+    p = sub.add_parser('baseline-prepare', help='Build packet-level baseline inputs.')
+    p.add_argument('--manifest', type=Path, required=True)
+    p.add_argument('--folds', type=Path, required=True)
+    p.add_argument('--sources', type=Path, default=Path('third_party'))
+    p.add_argument('--output', type=Path, required=True)
+    p = sub.add_parser('baseline', help='Fit a paper baseline and evaluate held-out queries.')
+    p.add_argument('--method', required=True, choices=['agentprint','kfp','df','tiktok','netclr','oscar','star','dual'])
+    p.add_argument('--folds', type=int, nargs='+', choices=range(5), default=list(range(5)))
+    p.add_argument('--prepared', type=Path, default=Path('outputs/baseline-inputs'))
+    p.add_argument('--sources', type=Path, default=Path('third_party'))
+    p.add_argument('--data', type=Path, default=Path('data'))
+    p.add_argument('--work', type=Path, default=Path('work'))
+    p.add_argument('--output', type=Path, default=Path('outputs/baselines'))
+    p = sub.add_parser('paper-tables', help='Export verified archived paper tables without retraining.')
+    p.add_argument('--output', type=Path, default=Path('outputs/paper-tables'))
+    p = sub.add_parser('baseline-summary', help='Pool actual saved five-fold baseline predictions.')
+    p.add_argument('--root', type=Path, default=Path('outputs/baselines'))
+    p.add_argument('--output', type=Path, default=Path('outputs/baselines/summary.json'))
+    p = sub.add_parser('ablation', help='Recompute frozen score and view removals.')
+    p.add_argument('--folds', type=int, nargs='+', choices=range(5), default=list(range(5)))
+    p.add_argument('--data', type=Path, default=Path('data'))
+    p.add_argument('--work', type=Path, default=Path('work'))
+    p.add_argument('--scores-only', action='store_true')
+    p.add_argument('--output', type=Path, default=Path('outputs/ablation'))
     args = parser.parse_args(argv)
     if args.command in ('extract', 'infer'):
         from .api import query_from_records, query_from_pcap, load_runtime, write_predictions
@@ -84,13 +112,37 @@ def main(argv=None):
             else:
                 labels = archive['labels']
         dump(args.output, evaluate(scores, labels, classes['known'], ids))
-    elif args.command in ('train', 'main'):
+    elif args.command in ('baseline', 'ablation', 'train', 'main'):
         os.environ['SKILLLEAK_DATA'] = str(args.data.resolve())
         os.environ['SKILLLEAK_WORK'] = str(args.work.resolve())
-        from .training import train_fold, main_experiment
-        if args.command == 'train':
+        if args.command == 'baseline':
+            from .baselines import train_packet_baselines, log_assisted_baseline
+            if args.method in ('star','dual'):
+                for fold in args.folds:
+                    log_assisted_baseline(args.method, fold, args.output, args.sources)
+            else:
+                train_packet_baselines(args.method, args.prepared, args.output, args.sources, args.folds)
+        elif args.command == 'ablation':
+            from .experiments import diagnose_fold
+            for fold in args.folds:
+                diagnose_fold(fold, args.output, views=not args.scores_only)
+        elif args.command == 'train':
+            from .training import train_fold
             train_fold(args.fold, args.stage)
         else:
+            from .training import main_experiment
             main_experiment(args.output)
+    elif args.command == 'baseline-sources':
+        from .upstream import fetch_sources
+        fetch_sources(args.output, args.methods)
+    elif args.command == 'baseline-prepare':
+        from .baselines import prepare_packets
+        prepare_packets(args.manifest, args.folds, args.output, args.sources)
+    elif args.command == 'paper-tables':
+        from .experiments import export_paper_tables
+        export_paper_tables(args.output)
+    elif args.command == 'baseline-summary':
+        from .experiments import summarize_baselines
+        summarize_baselines(args.root, args.output)
 if __name__ == '__main__':
     main()

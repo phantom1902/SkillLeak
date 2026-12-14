@@ -1,0 +1,115 @@
+{
+  "files": [
+    {
+      "method": "kfp",
+      "url": "https://raw.githubusercontent.com/jhayes14/k-FP/master/RF_fextract.py",
+      "target": "kfp/RF_fextract.py",
+      "sha256": "2d74709901ace3a2ed35866a9c4c20cac5e915a49873cca1cf2bc0cadf74e75a"
+    },
+    {
+      "method": "kfp",
+      "url": "https://raw.githubusercontent.com/jhayes14/k-FP/master/k-FP.py",
+      "target": "kfp/k-FP.py",
+      "sha256": "f4e8fa4a74c22b2b476b9aadeff0ac6b37775ef5bb4cce06b7281fa998247a05"
+    },
+    {
+      "method": "netclr",
+      "url": "https://raw.githubusercontent.com/SPIN-UMass/Realistic-Website-Fingerprinting-By-Augmenting-Network-Traces/c53ca10df0cad6bd5c8b27301a10dcc464278187/artifacts/src/NetCLR/pre-training.ipynb",
+      "target": "netclr/artifacts/src/NetCLR/pre-training.ipynb",
+      "sha256": "610fe1bde73bc35f26ba92cad65fd841776e5c7f623835792701661ad4100ce1",
+      "blob_sha": "085ac20f5bac0a8199a426424fde7b86b0d177fe"
+    },
+    {
+      "method": "star",
+      "url": "https://raw.githubusercontent.com/2654400439/STAR-Website-Fingerprinting/main/STAR/traffic_encoder_3d.py",
+      "target": "star/traffic_encoder_3d.py",
+      "sha256": "750f43c01a06bbc99dc219c558d904b7c546291a86b80eee5c8e95e41ee70496"
+    },
+    {
+      "method": "star",
+      "url": "https://raw.githubusercontent.com/2654400439/STAR-Website-Fingerprinting/main/STAR/logic_encoder_8d.py",
+      "target": "star/logic_encoder_8d.py",
+      "sha256": "1b7cad87a110e037da5c251b47f22fdb777c3fc9d0fc98938c16ba6e56e6c076"
+    },
+    {
+      "method": "star",
+      "url": "https://raw.githubusercontent.com/2654400439/STAR-Website-Fingerprinting/main/STAR/pretrain.py",
+      "target": "star/pretrain.py",
+      "sha256": "18f080f8b82e431160dab38b3848738dc55dd32b94ad8c0ce554918661743b2c"
+    }
+  ],
+  "oscar": {
+    "url": "https://zenodo.org/records/13383332/files/oscar.tar.gz",
+    "sha256": "6ab690044a03f970c7710ee5535cc0d93063c1f398fa73a5da1ab03ee481f252",
+    "files": [
+      {
+        "member": "oscar/losses.py",
+        "sha256": "44323e63518cbf09bc58cf3216d6445aa845084f78ed90b69d8608dec555d434"
+      },
+      {
+        "member": "oscar/README.md",
+        "sha256": "6219dbc64ec4aa51a33e6a97a45f9821081ba7733cbc7109c1643d17bfeb91e0"
+      },
+      {
+        "member": "oscar/requirements.txt",
+        "sha256": "18d8dd6805c2f7d5c3fe731782f4c2adbb07b1a37e5d9a256bf91a7f524277e2"
+      },
+      {
+        "member": "oscar/evaluation.py",
+        "sha256": "405879547ac512b79323ca606eea76a323ad66bf0145da605088bb73169f4707"
+      },
+      {
+        "member": "oscar/core/model/df.py",
+        "sha256": "88e855105f161d465a59ee95623044a71cf0bebb9e6b3a98bfb3216c9890a62c"
+      },
+      {
+        "member": "oscar/core/model/__init__.py",
+        "sha256": "3e39781a2b46d047df6c095a6833009d59aceea93e7be586dcc530efd33a95bd"
+      },
+      {
+        "member": "oscar/core/deal-data/augment.py",
+        "sha256": "509b58393b641015bbd7ccf8c1ac2ba09f8fbe5fce5c96d7d556dcad0205c81d"
+      },
+      {
+        "member": "oscar/knn_raw.py",
+        "sha256": "ec72d64267bf05148bbddffdbf320145c239fb2464f263db76ef5e56044a7ffb"
+      },
+      {
+        "member": "oscar/evaluate/evaluate-recall-ap.py",
+        "sha256": "2ac94f3aa29f97a2c4f72f83527edc50a5353d7f8ef9725bfe003c74115b2d52"
+      },
+      {
+        "member": "oscar/evaluate/evaluate-f1score.py",
+        "sha256": "4274315bc7862d42a2f0f0366fad08ac110d1c0679f0123ea59a4365f8d6716a"
+      },
+      {
+        "member": "oscar/train.py",
+        "sha256": "8078a58c90ce04884fc0acfd64cfc292672a59327c92a2dacdcc1d4b73d1122d"
+      },
+      {
+        "member": "oscar/config/closed-world.json",
+        "sha256": "f1e3461731ab2d52874120abd3a46442f3b0c280d7abf8d9077076a69b6536d0"
+      },
+      {
+        "member": "oscar/config/900.json",
+        "sha256": "2b28a6961916fd23dfcd427cad3290d1b27678bb90e509e561ba6f47a782e64c"
+      },
+      {
+        "member": "oscar/config/800.json",
+        "sha256": "60001e4cb58e7f83acc56c3530006880843ef1d5ce6c82a53e0e3c054e327c65"
+      },
+      {
+        "member": "oscar/config/700.json",
+        "sha256": "4375f47ebbe4c4117ca6d8056bd2a0b44590688ed6bfbdd2eb0416decf910d0e"
+      },
+      {
+        "member": "oscar/config/model/df.json",
+        "sha256": "7f4aa4774ac5462940846c663d8c56b5fe25b3f405c032086a93b26a1835c752"
+      },
+      {
+        "member": "oscar/config/open-world.json",
+        "sha256": "9e38fd48ed44cd667afdf3537ba924e3f2d5004c5777ecf58928ef2b0ae7f6de"
+      }
+    ]
+  }
+}

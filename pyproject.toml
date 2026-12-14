@@ -11,6 +11,7 @@ dependencies = ["numpy>=2.0", "scipy>=1.13", "scikit-learn>=1.5", "joblib>=1.4",
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+baselines = ["numba>=0.61"]
 
 [project.scripts]
 skillleak = "skillleak.cli:main"

@@ -2,7 +2,7 @@
 
 Log-assisted identification of Agent Skills from encrypted model-service traffic.
 
-This repository provides the **SkillLeak method and its main five-fold experiment**, including traffic and log feature processing, model training, reference-bank construction, inference, and evaluation.
+This repository provides **SkillLeak and the final paper experiments**, including traffic/log feature processing, training, fingerprint-bank construction, inference, eight baseline families, frozen score/view ablations, and verified result tables.
 
 ## Method
 
@@ -85,6 +85,18 @@ python -m skillleak evaluate --predictions outputs/main/oof.npz --output outputs
 ```
 
 The driver follows the fixed grouped assignment and training budgets. It trains the shared representation, loading and reference modules, enrollment branches, sequence decoder, matched-log projections, and local verifier. Traffic-seen calibration queries select the fusion model. [Reproduction details](docs/reproduction.md) explain the stage order and checkpoint layout.
+
+## Baselines and paper experiments
+
+The final comparisons include AgentPrint, k-Fingerprinting, DF, Tik-Tok, STAR, a direct alignment dual encoder, NetCLR and Oscar. NetCLR is also evaluated with an explicit k-NN fingerprint bank.
+
+    python -m skillleak baseline --help
+    python -m skillleak ablation --help
+    python -m skillleak paper-tables --output outputs/paper-tables
+
+[Baseline reproduction](docs/baselines.md) documents the inputs, pinned upstream definitions and validation-only parameter selection. [Paper experiments](docs/experiments.md) maps the comparisons, folds, uncertainty intervals, length analysis, ablations and runtime measurements to their results.
+
+Adapters live in src/skillleak/_baselines, settings and checksums in configs/baselines, and final tables in results/paper-tables.json. Packet baselines need IP/TCP packet metadata. TLS records cannot replace these packets without changing the experiment.
 
 ## Tests
 

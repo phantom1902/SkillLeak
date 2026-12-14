@@ -1,0 +1,51 @@
+{
+  "code": {
+    "status": "passed",
+    "unchanged_kernel_definitions": 130,
+    "upstream": {
+      "netclr": "source hashes and CPU forward passed",
+      "oscar": "source hashes and definitions loaded",
+      "star": "source hashes verified",
+      "kfp": "175 original feature values preserved"
+    },
+    "real_query": {
+      "queries": 1,
+      "embedding_dimension": 1920,
+      "archived_top1_equal": true,
+      "archived_scores_within_tolerance": true,
+      "max_score_difference": 4.76837158203125e-07,
+      "frozen_controls_finite": true,
+      "seconds": 8.330415000003995
+    },
+    "complete_fivefold_retraining": false,
+    "raw_data_uploaded": false,
+    "checkpoints_uploaded": false
+  },
+  "ablation": {
+    "status": "passed",
+    "real_queries": 550,
+    "variants": 14,
+    "maximum_score_differences": {
+      "full": 3.460049629211426e-05,
+      "E_only": 0.0,
+      "L_only": 3.460049629211426e-05,
+      "E_plus_L": 3.460049629211426e-05,
+      "remove_R": 3.460049629211426e-05,
+      "remove_V": 3.460049629211426e-05,
+      "remove_L_terminal": 0.0,
+      "remove_E_terminal": 3.460049629211426e-05,
+      "remove_L_rescore": 0.0,
+      "remove_E_rescore": 3.460049629211426e-05,
+      "omit_quantity": 3.460049629211426e-05,
+      "omit_process": 3.460049629211426e-05,
+      "omit_morphology": 3.460049629211426e-05,
+      "omit_context": 3.457069396972656e-05
+    },
+    "historical_reload_max_difference": 3.460049629211426e-05,
+    "all_archived_top1_equal": true,
+    "differences_within_prior_measured_reload_drift": true,
+    "scope": "Complete original fold, preserving the archived 64-row encoding batches."
+  },
+  "unit_tests": 17,
+  "full_fivefold_training_repeated": false
+}

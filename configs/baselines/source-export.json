@@ -1,0 +1,85 @@
+[
+  {
+    "file": "agentprint_skill_baseline.py",
+    "original_sha256": "7258d4fd5ceab52bc4d59a1432fb8dea38a26abf58ce717d36b3c1e1a39328c3",
+    "released_sha256": "36ac6c53d357d123eab771d3acf6f88fcd9c8a31192ff4d3318599b3a7fe8cdc",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "agentprint_skill_calibrated_20261207.py",
+    "original_sha256": "b56a7126d549ca6988d42d3d6785322226660a395d684ff85b122be9f95e69f1",
+    "released_sha256": "cf3032da060f3ae9418f12c9a03283957e8e68167f25c229019915e4faa11ddd",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "classic_fingerprint_suite.py",
+    "original_sha256": "084d8744cca103a1580f22dea9aa44b1c54d2965690c7841f0758259d7fadc50",
+    "released_sha256": "e616de659fbbebfdf6fe574c334c4e62bb486552a431ee9e26cb24d89ce505b5",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "classic_fingerprint_models.py",
+    "original_sha256": "9dd12b6976a515f9e795c08befc9a5c5fb3ddb930cfb31b45d7be092aaf5fc39",
+    "released_sha256": "9dd12b6976a515f9e795c08befc9a5c5fb3ddb930cfb31b45d7be092aaf5fc39",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "df_convergence_followup_20261207.py",
+    "original_sha256": "d104955e369e7c5011cef346daec6b4fa9e4b0088a6e102115decd55c6d070c9",
+    "released_sha256": "e8993f035c48885c85e7570b896ae65271e965759e1c71f1113e0ecbf82ddf13",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "baseline_tuning_inputs_20261207.py",
+    "original_sha256": "aafe419f339aad10b12708ca5ad1128012840ac648ed7e69aff1b32c7c2d831e",
+    "released_sha256": "3f45b546748ca9f847feba500a0531b0ebd16e6afa12918bfa5b5974913f2329",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "tune_classic_baselines_20261207.py",
+    "original_sha256": "aa2cc6d242ec50b9bb44cfd929fe977845509b7f818b21a55077149bba189145",
+    "released_sha256": "cbc6f9ebfbffe1c1b554c303fccc0b9b2a4b3b0f3d2c7f05d25e82d966ce3797",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "recent_bank_source_20261209.py",
+    "original_sha256": "66086d57ee0ebb7312ea26055ea2ecf2d08f8ff3056d7906b6807b9ee5778526",
+    "released_sha256": "11ce222f760dcaf11ecfe05dd04fa7aa6caaa7d4c5917c1c9113cb6c09986f9c",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "netclr_skill_baseline_20261209.py",
+    "original_sha256": "c7b8fe6f9f62af5f7ad15d694cef98e7179fe1bcf63d40b99bb5424c390abbd7",
+    "released_sha256": "399263354d68357b8d46de05fe31c3bf69f029fd44568880b97599243c0a824e",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "oscar_skill_core_20261209.py",
+    "original_sha256": "d911816afac48789501012e22551ccb94bba1fc9cb32a8e0754efff11b4fecd2",
+    "released_sha256": "d911816afac48789501012e22551ccb94bba1fc9cb32a8e0754efff11b4fecd2",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "oscar_skill_fold_20261210.py",
+    "original_sha256": "5afa8926f6ce7b51adde03e8a441b0c839162ae05b72c10658dd6fb5cd8ec6f0",
+    "released_sha256": "9fc26a4a9ce5e924669b7764ff69ae77eb745435c6e9b117f8d3bb97d8b96762",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "paper_v3_baselines.py",
+    "original_sha256": "d3e9728e81266c7643dc2c66d50e71845f4a950363838b49e61e91e233e295ac",
+    "released_sha256": "6709968795af57aa8529cca61a3d3f18535ce9b80a226b74640ab59566122747",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "paper_validation_baselines.py",
+    "original_sha256": "bfec9c7d4a5170047526da464ad63efb9cde26c956973ab5585314295253f127",
+    "released_sha256": "bfec9c7d4a5170047526da464ad63efb9cde26c956973ab5585314295253f127",
+    "changes": "Removed standalone run/report wrappers. Kept fitting, selection, scoring and resume kernels."
+  },
+  {
+    "file": "agentprint_rf.py",
+    "original_sha256": "bad272d885a4722333e56523ba6303ac4f64560c75b6795355834cb7a7515189",
+    "released_sha256": "ca358f3906bd00e01a253ffb6d8f02b106932f99e41ac8cfc166083ca5404ad1"
+  }
+]

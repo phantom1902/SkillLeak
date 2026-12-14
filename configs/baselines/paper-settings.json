@@ -1,0 +1,249 @@
+{
+  "agentprint": {
+    "schema": "agentprint-skill-baseline-v1",
+    "workers": 3,
+    "seed": 42,
+    "bins": 1800,
+    "transforms": [
+      "log1p"
+    ],
+    "training": {
+      "epochs": 40,
+      "maximum_epochs": 150,
+      "convergence_patience": 25,
+      "batch_size": 32,
+      "learning_rate": 0.0005,
+      "weight_decay": 0.001,
+      "lr_decay": 0.2,
+      "optimizer": "Adam",
+      "selection": "validation_macro_f1_then_earlier_epoch; fixed_log1p",
+      "minimum_free_gpu_gib": 5,
+      "lr_schedule": "ReduceLROnPlateau(validation_macro_f1),factor0.3,patience8,minlr1e-6"
+    },
+    "comparison": "original_seen30_grouped5fold_same30candidate_range",
+    "methods": []
+  },
+  "classic": {
+    "seed": 42,
+    "methods": [
+      "kfp",
+      "df",
+      "tiktok"
+    ],
+    "workers": 3
+  },
+  "df": {
+    "seed": 42,
+    "methods": [
+      "df"
+    ],
+    "workers": 3
+  },
+  "tuning": {
+    "seed": 42,
+    "workers": 3,
+    "methods": [
+      "kfp",
+      "agentprint",
+      "df",
+      "tiktok"
+    ],
+    "candidate_budget_per_method_per_fold": 3,
+    "new_neural_configurations": [
+      {
+        "id": "T1",
+        "input": "author_input",
+        "training": "regularized_validation_schedule"
+      },
+      {
+        "id": "T2",
+        "input": "generic_input_adaptation",
+        "training": "regularized_validation_schedule"
+      }
+    ],
+    "training": {
+      "batch_size": 32,
+      "minimum_epochs": 40,
+      "maximum_epochs": 120,
+      "patience": 20,
+      "lr_patience": 6,
+      "bf16_training": true,
+      "label_smoothing": 0.05,
+      "gradient_clip": 5.0
+    },
+    "agentprint": {
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0001,
+      "optimizer": "AdamW",
+      "T2_time_bins": 600
+    },
+    "df": {
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "optimizer": "Adamax",
+      "batchnorm_momentum": 0.1
+    },
+    "tiktok": {
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "optimizer": "Adamax",
+      "batchnorm_momentum": 0.1
+    },
+    "varcnn": {
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "optimizer": "AdamW",
+      "batchnorm_momentum": 0.1,
+      "maximum_epochs": 100,
+      "minimum_epochs": 30,
+      "patience": 15
+    },
+    "kfp_trials": [
+      {
+        "id": "T1",
+        "n_estimators": 1000,
+        "max_features": 0.5,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      {
+        "id": "T2",
+        "n_estimators": 1000,
+        "max_features": 0.8,
+        "min_samples_leaf": 3,
+        "max_depth": 20,
+        "class_weight": "balanced_subsample"
+      }
+    ],
+    "selection": "each_fold_validation_macro_f1_then_lower_trial_index; never select by test"
+  },
+  "netclr": {
+    "workers": 3,
+    "seed": 42,
+    "netclr": {
+      "input_length": 5000,
+      "pretrain_epochs": 402,
+      "pretrain_batch_size": 64,
+      "pretrain_learning_rate": 0.0003,
+      "temperature": 0.5,
+      "embedding_dimension": 128,
+      "finetune_learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "finetune_batch_size": 32,
+      "finetune_minimum_epochs": 40,
+      "finetune_maximum_epochs": 150,
+      "finetune_patience": 25,
+      "bank_k": [
+        1,
+        3,
+        5
+      ],
+      "bank_distance": "cosine_on_l2_normalized_5120dim_preclassifier_features",
+      "bf16_training": true,
+      "finetune_lr_schedule": "validation_macro_f1_plateau_factor0.3_patience8_min1e-6",
+      "pretrain_schedule": "cosine_decay_over_total_training_steps_after10_epoch_warmup; adapted from author schedule to small dataset"
+    },
+    "comparison": "original_seen30_grouped5fold_1470tasks_same30candidates",
+    "selection": "fold_local_validation_macro_f1_then_earlier_configuration",
+    "methods": []
+  },
+  "oscar": {
+    "fold": 0,
+    "seed": 42,
+    "augmentation_seed": 74,
+    "workers": 3,
+    "input_length": 10000,
+    "input": "first10000_selected_model_service_IP_packet_directions_and_relative_timestamps",
+    "network": {
+      "emb_size": 512,
+      "final_length": 37
+    },
+    "training": {
+      "epochs": 300,
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "proxy_learning_rate_multiplier": 100,
+      "weight_decay": 1e-06,
+      "momentum": 0.9,
+      "nesterov": true,
+      "threshold": 0.1,
+      "beta": 4.5,
+      "loss_type": "combined",
+      "gradient_value_clip": 10,
+      "bf16_training": true,
+      "checkpoint_selection": "minimum_validation_author_loss_then_earlier_epoch"
+    },
+    "augmentation": {
+      "exchange_ratio": 0.05,
+      "mix_passes": 2,
+      "keep_original": true
+    },
+    "retrieval": {
+      "k_candidates": [
+        1,
+        3,
+        5,
+        10,
+        20,
+        30
+      ],
+      "distance": "cosine",
+      "weights": "inverse_distance",
+      "sample_weight": 2,
+      "proxy_weight": 1,
+      "k_selection": "validation_macro_f1_then_earlier_candidate"
+    },
+    "other_folds_enabled": false,
+    "methods": []
+  },
+  "log_assisted": {
+    "generic": {
+      "config": {
+        "hidden": 128,
+        "embedding": 128,
+        "dropout": 0.1,
+        "steps": 1200,
+        "lr": 0.001,
+        "temperature": 0.07
+      },
+      "weights": [
+        0.6,
+        0.4,
+        0.15
+      ],
+      "config_index": 3
+    },
+    "star": {
+      "config": {
+        "input_length": 5000,
+        "max_events": 128,
+        "hidden": 128,
+        "embedding": 256,
+        "dropout": 0.1,
+        "layers": 6,
+        "heads": 8,
+        "channels": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "steps": 1200,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "consistency_weight": 0.02,
+        "seen_bias": 0.5,
+        "lr": 0.0003,
+        "temperature": 0.07
+      },
+      "weights": [
+        0.6,
+        0.4,
+        0.15
+      ],
+      "config_index": 1
+    }
+  }
+}
